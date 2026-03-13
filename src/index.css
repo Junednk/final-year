@@ -1,0 +1,122 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #050810;
+  --bg2:       #080c18;
+  --surface:   #0c1220;
+  --surface2:  #0e1628;
+  --border:    #162040;
+  --border2:   #1e2d50;
+  --cyan:      #00e5ff;
+  --cyan-dim:  rgba(0,229,255,0.12);
+  --cyan-glow: rgba(0,229,255,0.25);
+  --purple:    #7c3aed;
+  --purple-dim:rgba(124,58,237,0.12);
+  --amber:     #f59e0b;
+  --amber-dim: rgba(245,158,11,0.12);
+  --green:     #10b981;
+  --red:       #ef4444;
+  --text:      #e8edf8;
+  --muted:     #5a6a8a;
+  --muted2:    #3a4a6a;
+  --font:      'Space Grotesk', sans-serif;
+  --mono:      'Space Mono', monospace;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; }
+button { font-family: var(--font); cursor: pointer; border: none; }
+input, select, textarea { font-family: var(--font); }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--purple); border-radius: 2px; }
+
+/* ── Selection ── */
+::selection { background: var(--cyan); color: var(--bg); }
+
+/* ── Animations ── */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(28px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes fadeIn  { from{opacity:0} to{opacity:1} }
+@keyframes pulse   { 0%,100%{opacity:1} 50%{opacity:0.35} }
+@keyframes float   { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+@keyframes spin    { to{transform:rotate(360deg)} }
+@keyframes scanline {
+  from{transform:translateY(-100%)}
+  to{transform:translateY(100vh)}
+}
+
+.afu  { animation: fadeUp 0.6s cubic-bezier(.22,.68,0,1.1) both; }
+.afi  { animation: fadeIn 0.45s ease both; }
+.d1   { animation-delay:.06s }
+.d2   { animation-delay:.12s }
+.d3   { animation-delay:.18s }
+.d4   { animation-delay:.24s }
+.d5   { animation-delay:.30s }
+.d6   { animation-delay:.36s }
+
+/* ── Section label — exact replica of // 01 — ABOUT ── */
+.sec-label {
+  font-family: var(--mono);
+  font-size: .72rem;
+  color: var(--cyan);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  margin-bottom: 1.1rem;
+}
+
+/* ── Cyan button (primary) ── */
+.btn-cyan {
+  display: inline-flex; align-items:center; gap:.5rem;
+  background: var(--cyan);
+  color: var(--bg);
+  padding: .75rem 1.8rem;
+  border-radius: 6px;
+  font-weight: 700; font-size:.9rem;
+  border: none; cursor: pointer;
+  transition: all .22s ease;
+  font-family: var(--font);
+  white-space: nowrap;
+}
+.btn-cyan:hover { opacity:.88; transform:translateY(-2px); box-shadow:0 8px 28px var(--cyan-glow); }
+
+/* ── Ghost button ── */
+.btn-ghost {
+  display: inline-flex; align-items:center; gap:.5rem;
+  background: transparent;
+  color: var(--text);
+  padding: .75rem 1.8rem;
+  border-radius: 6px;
+  font-weight: 600; font-size:.9rem;
+  border: 1px solid var(--border2); cursor:pointer;
+  transition: all .22s ease;
+  font-family: var(--font);
+  white-space: nowrap;
+}
+.btn-ghost:hover { border-color:var(--muted); background:rgba(255,255,255,.03); transform:translateY(-2px); }
+
+/* ── Dark card ── */
+.dark-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  transition: border-color .25s, transform .25s, box-shadow .25s;
+}
+.dark-card:hover {
+  border-color: var(--border2);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 36px rgba(0,0,0,.4);
+}
